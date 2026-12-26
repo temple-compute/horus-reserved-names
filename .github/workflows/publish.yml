@@ -1,0 +1,34 @@
+name: Publish
+
+on:
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                package:
+                    - horus-resource-monitor
+                    - horus-ssh
+                    - horus-terraform
+        # PyPI needs a distinct environment for each pending publisher.
+        environment: pypi-${{ matrix.package }}
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - uses: actions/checkout@v6
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+
+            - name: Build package
+              run: uv build "packages/${{ matrix.package }}" --out-dir dist
+
+            - name: Upload to PyPI
+              uses: pypa/gh-action-pypi-publish@release/v1

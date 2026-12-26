@@ -3,8 +3,6 @@
 Placeholder packages that reserve PyPI names for [Horus](https://pypi.org/project/horus-runtime/) plugins that
 are not published yet. They implement nothing and warn when imported.
 
-- `horus-resource-monitor` (older releases of other Horus packages mentioned
-  this name in an optional extra)
 - `horus-ssh`
 - `horus-terraform`
 

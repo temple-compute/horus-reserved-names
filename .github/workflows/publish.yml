@@ -12,7 +12,6 @@ jobs:
             fail-fast: false
             matrix:
                 package:
-                    - horus-resource-monitor
                     - horus-ssh
                     - horus-terraform
         # PyPI needs a distinct environment for each pending publisher.
